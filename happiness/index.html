@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>for you 💗</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div id="heartBg"></div>
+
+<div id="moodScreen" class="screen">
+  <h1>are you feeling okay rnn?</h1>
+  <div class="buttonRow">
+    <button id="yesBtn">yes <3</button>
+    <button id="noBtn">no :(</button>
+  </div>
+</div>
+
+<div id="mainScreen" class="screen hidden">
+  <h1>time to make u happy huehuehue</h1>
+
+  <img id="randomImage" class="hidden">
+  <p id="randomMessage"></p>
+
+  <p id="feelingQ" class="hidden">do u feel barrr now</p>
+
+  <div id="diceContainer">
+    <button id="diceBtn">🎲</button>
+  </div>
+
+  <!-- FORCE hidden inline -->
+  <div id="afterFirstClick" class="buttonRow" style="display:none;">
+    <button id="diceBtn2">🎲</button>
+    <button id="yesHappyBtn">yes 💗</button>
+  </div>
+
+  <p id="extraLine" class="hidden">take ur time and come back when u miss me</p>
+</div>
+
+<div id="yesScreen" class="screen hidden">
+  <h1>stay happy my baby, i love uuu 💗</h1>
+  <button id="backBtn">one more time</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

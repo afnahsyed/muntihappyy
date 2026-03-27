@@ -1,0 +1,213 @@
+body {
+  margin: 0;
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: 'Press Start 2P', cursive;
+  text-align: center;
+
+  background: linear-gradient(135deg, #fff0f5, #ffe4ec);
+  transition: background 0.8s ease;
+}
+
+/* 💗 HEART BG */
+#heartBg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* ❤️ HEARTS (slightly bigger) */
+.heart {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: rgba(255, 143, 171, 0.25);
+  transform: rotate(45deg);
+  transition: transform 0.6s ease;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background: rgba(255, 143, 171, 0.25);
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -8px;
+  left: 0;
+}
+
+.heart::after {
+  left: -8px;
+  top: 0;
+}
+
+/* 📦 layout */
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ✨ TEXT + SOFT GLOW */
+h1, p {
+  color: #ff4d88;
+
+  text-shadow:
+    0 0 5px rgba(255, 105, 180, 0.35),
+    -1px -1px 0 #fff,
+     1px -1px 0 #fff,
+    -1px  1px 0 #fff,
+     1px  1px 0 #fff;
+
+  line-height: 1.4;
+  margin: 0;
+}
+
+/* 🔥 TEXT SIZES (balanced) */
+h1 {
+  font-size: 26px;
+}
+
+#moodScreen h1 {
+  font-size: 32px; /* biggest */
+}
+
+#randomMessage {
+  font-size: 18px;
+}
+
+#feelingQ {
+  font-size: 13px;
+}
+
+#extraLine {
+  position: absolute;
+  bottom: 20px;
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+/* 🔘 BUTTONS (same size, bigger text) */
+button {
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 2px solid #ffb6c1;
+  cursor: pointer;
+
+  background: white;
+  color: #ff4d88;
+
+  font-family: 'Press Start 2P', cursive;
+  font-size: 14px; /* ⬅️ bigger text */
+
+  transition: all 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+button:active {
+  transform: scale(0.94);
+}
+
+.buttonRow {
+  display: flex;
+  gap: 14px;
+}
+
+/* 🖼️ IMAGE */
+#randomImage {
+  width: 260px;
+  border-radius: 14px;
+  margin-top: 10px;
+
+  animation: dropIn 0.4s ease;
+}
+
+@keyframes dropIn {
+  from {
+    transform: translateY(-15px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* 📱 MOBILE OPTIMIZATION */
+@media (max-width: 600px) {
+
+  body {
+    padding: 16px;
+    align-items: flex-start;
+  }
+
+  .screen {
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  /* 🔥 TEXT */
+  h1 {
+    font-size: 20px;
+  }
+
+  #moodScreen h1 {
+    font-size: 24px;
+  }
+
+  #randomMessage {
+    font-size: 15px;
+  }
+
+  #feelingQ {
+    font-size: 11px;
+  }
+
+  #extraLine {
+    font-size: 10px;
+    bottom: 10px;
+  }
+
+  /* 🔘 BUTTONS */
+  button {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+
+  .buttonRow {
+    flex-direction: column; /* stack buttons */
+    width: 100%;
+  }
+
+  .buttonRow button {
+    width: 100%; /* full width buttons */
+  }
+
+  /* 🖼️ IMAGE */
+  #randomImage {
+    width: 90%;
+    max-width: 240px;
+  }
+
+}
+
+html, body {
+  overflow-x: hidden;
+}
